@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Listado de Turnos{% endblock %}
+
+{% block content %}
+<h3>Listado de Turnos</h3>
+<br>
+
+<a href="{% url 'crear_turno' %}" class="btn btn-primary">Agregar Turno</a>
+<br>
+<br>
+
+<table class="table table-hover" id="tablaTurnos">
+    <thead class="table-dark">
+        <th>Id</th>
+        <th>Paciente</th>
+        <th>Especialista</th>
+        <th>Fecha y Hora</th>
+        <th>Estado</th>
+        <th>Motivo Consulta</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </thead>
+
+    <tbody>
+        {% for turno in object_list %}
+        <tr>
+            <td>{{ turno.id }}</td>
+            <td>{% if turno.paciente is not None %}{{ turno.paciente }}{% else %}--{% endif %}</td>
+            <td>{% if turno.especialista is not None %}{{ turno.especialista }}{% else %}--{% endif %}</td>
+            <td>{% if turno.fecha_hora is not None %}{{ turno.fecha_hora }}{% else %}--{% endif %}</td>
+            <td>{% if turno.estado is not None %}{{ turno.estado }}{% else %}--{% endif %}</td>
+            <td>{% if turno.motivo_consulta %}{{ turno.motivo_consulta }}{% else %}--{% endif %}</td>
+            <td>{% if turno.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
+            <td class="d-flex align-items-center gap-1">
+                <a href="{% url 'editar_turno' turno.id %}" class="btn btn-warning btn-sm" title="Editar Turno">
+                    <i class="bi bi-pencil"></i>
+                </a>
+
+                {% if turno.habilitado %}
+                <button type="button" class="btn btn-danger btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_turno' turno.id %}"
+                    data-current="{{ turno.habilitado|yesno:'true,false' }}" title="Deshabilitar Turno">
+                    <i class="bi bi-x-circle-fill"></i>
+                </button>
+                {% else %}
+                <button type="button" class="btn btn-success btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_turno' turno.id %}"
+                    data-current="{{ turno.habilitado|yesno:'true,false' }}" title="Habilitar Turno">
+                    <i class="bi bi-check-circle-fill"></i>
+                </button>
+                {% endif %}
+
+                <a href="{% url 'detalle_turno' turno.id %}" class="btn btn-info btn-sm" title="Detalle Turno">
+                    <i class="bi bi-eye"></i>
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8" class="text-center">No se encontraron elementos en la lista.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+    <tfoot class="table-dark">
+        <th>Id</th>
+        <th>Paciente</th>
+        <th>Especialista</th>
+        <th>Fecha y Hora</th>
+        <th>Estado</th>
+        <th>Motivo Consulta</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </tfoot>
+</table>
+{% csrf_token %}
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+    window.onload = function () {
+        new DataTable('#tablaTurnos');
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('.deshabilitar');
+
+        if (button) {
+            const url = button.getAttribute('data-url');
+            const isCurrentlyEnabled = button.getAttribute('data-current') === 'true';
+            const nextState = !isCurrentlyEnabled;
+
+            const formData = new FormData();
+            formData.append('habilitado', nextState);
+
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.reload();
+                    } else {
+                        alert('Ocurrió un error al actualizar el estado del turno.');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+    });
+</script>
+{% endblock %}

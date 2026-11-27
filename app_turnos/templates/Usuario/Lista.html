@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}Listado de Usuarios{% endblock %}
+
+{% block content %}
+<h3>Listado de Usuarios</h3>
+<br>
+
+<a href="{% url 'crear_usuario' %}" class="btn btn-primary">Agregar Usuario</a>
+<br>
+<br>
+
+<table class="table table-hover" id="tablaUsuarios">
+    <thead class="table-dark">
+        <th>Id</th>
+        <th>Username</th>
+        <th>Nombre</th>
+        <th>RUT</th>
+        <th>Rol</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </thead>
+
+    <tbody>
+        {% for usuario in object_list %}
+        <tr>
+            <td>{{ usuario.id }}</td>
+            <td>{% if usuario.username %}{{ usuario.username }}{% else %}--{% endif %}</td>
+            <td>{% if usuario.nombre %}{{ usuario.nombre }}{% else %}--{% endif %}</td>
+            <td>{% if usuario.rut %}{{ usuario.rut }}{% else %}--{% endif %}</td>
+            <td>{% if usuario.rol is not None %}{{ usuario.rol }}{% else %}--{% endif %}</td>
+            <td>{% if usuario.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
+            <td class="d-flex align-items-center gap-1">
+                <a href="{% url 'editar_usuario' usuario.id %}" class="btn btn-warning btn-sm" title="Editar Usuario">
+                    <i class="bi bi-pencil"></i>
+                </a>
+
+                {% if usuario.habilitado %}
+                <button type="button" class="btn btn-danger btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_usuario' usuario.id %}"
+                    data-current="{{ usuario.habilitado|yesno:'true,false' }}" title="Deshabilitar Usuario">
+                    <i class="bi bi-x-circle-fill"></i>
+                </button>
+                {% else %}
+                <button type="button" class="btn btn-success btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_usuario' usuario.id %}"
+                    data-current="{{ usuario.habilitado|yesno:'true,false' }}" title="Habilitar Usuario">
+                    <i class="bi bi-check-circle-fill"></i>
+                </button>
+                {% endif %}
+
+                <a href="{% url 'detalle_usuario' usuario.id %}" class="btn btn-info btn-sm" title="Detalle Usuario">
+                    <i class="bi bi-eye"></i>
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" class="text-center">No se encontraron elementos en la lista.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+    <tfoot class="table-dark">
+        <th>Id</th>
+        <th>Username</th>
+        <th>Nombre</th>
+        <th>RUT</th>
+        <th>Rol</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </tfoot>
+</table>
+{% csrf_token %}
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+    window.onload = function () {
+        new DataTable('#tablaUsuarios');
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('.deshabilitar');
+
+        if (button) {
+            const url = button.getAttribute('data-url');
+            const isCurrentlyEnabled = button.getAttribute('data-current') === 'true';
+            const nextState = !isCurrentlyEnabled;
+
+            const formData = new FormData();
+            formData.append('habilitado', nextState);
+
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.reload();
+                    } else {
+                        alert('Ocurrió un error al actualizar el estado del usuario.');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+    });
+</script>
+{% endblock %}

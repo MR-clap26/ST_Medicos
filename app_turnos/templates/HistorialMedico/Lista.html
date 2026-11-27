@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Listado de Historiales Médicos{% endblock %}
+
+{% block content %}
+<h3>Listado de Historiales Médicos</h3>
+<br>
+
+<a href="{% url 'crear_historial_medico' %}" class="btn btn-primary">Agregar Historial Médico</a>
+<br>
+<br>
+
+<table class="table table-hover" id="tablaHistorialesMedicos">
+    <thead class="table-dark">
+        <th>Id</th>
+        <th>Turno</th>
+        <th>Paciente</th>
+        <th>Especialista</th>
+        <th>Diagnóstico</th>
+        <th>Tratamiento</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </thead>
+
+    <tbody>
+        {% for historial in object_list %}
+        <tr>
+            <td>{{ historial.id }}</td>
+            <td>{% if historial.turno is not None %}{{ historial.turno }}{% else %}--{% endif %}</td>
+            <td>{% if historial.paciente is not None %}{{ historial.paciente }}{% else %}--{% endif %}</td>
+            <td>{% if historial.especialista is not None %}{{ historial.especialista }}{% else %}--{% endif %}</td>
+            <td>{% if historial.diagnostico %}{{ historial.diagnostico }}{% else %}--{% endif %}</td>
+            <td>{% if historial.tratamiento %}{{ historial.tratamiento }}{% else %}--{% endif %}</td>
+            <td>{% if historial.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
+            <td class="d-flex align-items-center gap-1">
+                <a href="{% url 'editar_historial_medico' historial.id %}" class="btn btn-warning btn-sm" title="Editar Historial Médico">
+                    <i class="bi bi-pencil"></i>
+                </a>
+
+                {% if historial.habilitado %}
+                <button type="button" class="btn btn-danger btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_historial_medico' historial.id %}"
+                    data-current="{{ historial.habilitado|yesno:'true,false' }}" title="Deshabilitar Historial Médico">
+                    <i class="bi bi-x-circle-fill"></i>
+                </button>
+                {% else %}
+                <button type="button" class="btn btn-success btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_historial_medico' historial.id %}"
+                    data-current="{{ historial.habilitado|yesno:'true,false' }}" title="Habilitar Historial Médico">
+                    <i class="bi bi-check-circle-fill"></i>
+                </button>
+                {% endif %}
+
+                <a href="{% url 'detalle_historial_medico' historial.id %}" class="btn btn-info btn-sm" title="Detalle Historial Médico">
+                    <i class="bi bi-eye"></i>
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8" class="text-center">No se encontraron elementos en la lista.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+    <tfoot class="table-dark">
+        <th>Id</th>
+        <th>Turno</th>
+        <th>Paciente</th>
+        <th>Especialista</th>
+        <th>Diagnóstico</th>
+        <th>Tratamiento</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </tfoot>
+</table>
+{% csrf_token %}
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+    window.onload = function () {
+        new DataTable('#tablaHistorialesMedicos');
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('.deshabilitar');
+
+        if (button) {
+            const url = button.getAttribute('data-url');
+            const isCurrentlyEnabled = button.getAttribute('data-current') === 'true';
+            const nextState = !isCurrentlyEnabled;
+
+            const formData = new FormData();
+            formData.append('habilitado', nextState);
+
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.reload();
+                    } else {
+                        alert('Ocurrió un error al actualizar el estado del historial médico.');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+    });
+</script>
+{% endblock %}

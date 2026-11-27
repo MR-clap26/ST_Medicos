@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Listado de Auditorías de Turno{% endblock %}
+
+{% block content %}
+<h3>Listado de Auditorías de Turno</h3>
+<br>
+
+<a href="{% url 'crear_auditoria_turno' %}" class="btn btn-primary">Agregar Auditoría</a>
+<br>
+<br>
+
+<table class="table table-hover" id="tablaAuditoriasTurno">
+    <thead class="table-dark">
+        <th>Id</th>
+        <th>Turno</th>
+        <th>Estado Anterior</th>
+        <th>Estado Nuevo</th>
+        <th>Modificado Por</th>
+        <th>Comentario</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </thead>
+
+    <tbody>
+        {% for auditoria in object_list %}
+        <tr>
+            <td>{{ auditoria.id }}</td>
+            <td>{% if auditoria.turno is not None %}{{ auditoria.turno }}{% else %}--{% endif %}</td>
+            <td>{% if auditoria.estado_anterior is not None %}{{ auditoria.estado_anterior }}{% else %}--{% endif %}</td>
+            <td>{% if auditoria.estado_nuevo is not None %}{{ auditoria.estado_nuevo }}{% else %}--{% endif %}</td>
+            <td>{% if auditoria.modificado_por is not None %}{{ auditoria.modificado_por }}{% else %}--{% endif %}</td>
+            <td>{% if auditoria.comentario %}{{ auditoria.comentario }}{% else %}--{% endif %}</td>
+            <td>{% if auditoria.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
+            <td class="d-flex align-items-center gap-1">
+                <a href="{% url 'editar_auditoria_turno' auditoria.id %}" class="btn btn-warning btn-sm" title="Editar Auditoría">
+                    <i class="bi bi-pencil"></i>
+                </a>
+
+                {% if auditoria.habilitado %}
+                <button type="button" class="btn btn-danger btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_auditoria_turno' auditoria.id %}"
+                    data-current="{{ auditoria.habilitado|yesno:'true,false' }}" title="Deshabilitar Auditoría">
+                    <i class="bi bi-x-circle-fill"></i>
+                </button>
+                {% else %}
+                <button type="button" class="btn btn-success btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_auditoria_turno' auditoria.id %}"
+                    data-current="{{ auditoria.habilitado|yesno:'true,false' }}" title="Habilitar Auditoría">
+                    <i class="bi bi-check-circle-fill"></i>
+                </button>
+                {% endif %}
+
+                <a href="{% url 'detalle_auditoria_turno' auditoria.id %}" class="btn btn-info btn-sm" title="Detalle Auditoría">
+                    <i class="bi bi-eye"></i>
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8" class="text-center">No se encontraron elementos en la lista.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+    <tfoot class="table-dark">
+        <th>Id</th>
+        <th>Turno</th>
+        <th>Estado Anterior</th>
+        <th>Estado Nuevo</th>
+        <th>Modificado Por</th>
+        <th>Comentario</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </tfoot>
+</table>
+{% csrf_token %}
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+    window.onload = function () {
+        new DataTable('#tablaAuditoriasTurno');
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('.deshabilitar');
+
+        if (button) {
+            const url = button.getAttribute('data-url');
+            const isCurrentlyEnabled = button.getAttribute('data-current') === 'true';
+            const nextState = !isCurrentlyEnabled;
+
+            const formData = new FormData();
+            formData.append('habilitado', nextState);
+
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.reload();
+                    } else {
+                        alert('Ocurrió un error al actualizar el estado de la auditoría.');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+    });
+</script>
+{% endblock %}

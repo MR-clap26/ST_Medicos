@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle Historial Médico{% endblock %}
+
+{% block content %}
+<h3>Detalle Historial Médico</h3>
+<br>
+
+<div class="row">
+    <div class="container">
+        <div class="col">
+            <div class="card text-center">
+                <div class="card-header">
+                    <h3>Historial Médico #{{ object.id }}</h3>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-text">
+                        <div class="row">
+                            <div class="col"><strong>Turno</strong></div>
+                            <div class="col"><strong>Paciente</strong></div>
+                            <div class="col"><strong>Especialista</strong></div>
+                            <div class="col"><strong>Estado</strong></div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+                                {% if object.turno %}{{ object.turno }}{% else %}--{% endif %}
+                            </div>
+                            <div class="col">
+                                {% if object.paciente %}{{ object.paciente }}{% else %}--{% endif %}
+                            </div>
+                            <div class="col">
+                                {% if object.especialista %}{{ object.especialista }}{% else %}--{% endif %}
+                            </div>
+                            <div class="col">
+                                {% if object.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+
+                    <h5 class="card-title"><strong>Diagnóstico</strong></h5>
+                    <p class="card-text">{% if object.diagnostico %}{{ object.diagnostico }}{% else %}--{% endif %}</p>
+
+                    <h5 class="card-title"><strong>Tratamiento</strong></h5>
+                    <p class="card-text">{% if object.tratamiento %}{{ object.tratamiento }}{% else %}--{% endif %}</p>
+                    <br>
+                </div>
+
+                <div class="card-footer text-body-secondary">
+                    ID: {{ object.id }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <a href="{% url 'listado_historiales_medicos' %}" class="btn btn-primary">Volver</a>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+</script>
+{% endblock %}

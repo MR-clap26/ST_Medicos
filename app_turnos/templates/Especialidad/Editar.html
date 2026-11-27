@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Especialidad{% endblock %}
+
+{% block content %}
+<h3>Editar Especialidad</h3>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="row">
+            <div class="col">
+                <label for="id_nombre" class="form-label">Nombre:</label>
+                {{ form.nombre }}
+                {{ form.nombre.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_descripcion" class="form-label">Descripción:</label>
+                {{ form.descripcion }}
+                {{ form.descripcion.errors }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <a href="{% url 'listado_especialidades' %}" class="btn btn-secondary">Volver</a>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+</script>
+{% endblock %}

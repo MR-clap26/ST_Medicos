@@ -21,9 +21,9 @@ from app_turnos import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.bienvenida, name='bienvenida'),
-    path('home', views.home, name='home'),
+    path('', views.Bienvenida, name='bienvenida'),
+    path('Home', views.Home, name='home'),
     path('app_turnos/', include('app_turnos.urls')),  # Incluye las URLs de la app_turnos
 
 ]
-handler404 = 'app_turnos.views.error_404'
+handler404 = 'app_turnos.views.Error_404'

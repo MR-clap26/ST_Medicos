@@ -12,15 +12,15 @@ from .models import Agenda
 from .models import Configuracion
 from .models import AuditoriaTurno
 from .models import HistorialMedico
-from .models import MiUsuario
+from .models import Usuario
 
 
 
 # Register your models here.
 
-@admin.register(MiUsuario)
-class MiUsuarioAdmin(UserAdmin):
-    model = MiUsuario
+@admin.register(Usuario)
+class UsuarioAdmin(UserAdmin):
+    model = Usuario
 
     fieldsets = UserAdmin.fieldsets + (
         ('Información Médica Adicional', {'fields': ('nombre', 'rut', 'telefono', 'fecha_nacimiento', 'rol', 'habilitado')}),

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle Especialista{% endblock %}
+
+{% block content %}
+<h3>Detalle Especialista</h3>
+<br>
+
+<div class="row">
+    <div class="container">
+        <div class="col">
+            <div class="card text-center">
+                <div class="card-header">
+                    <h3>{{ object }}</h3>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-text">
+                        <div class="row">
+                            <div class="col"><strong>Usuario</strong></div>
+                            <div class="col"><strong>Especialidad</strong></div>
+                            <div class="col"><strong>Registro Médico</strong></div>
+                            <div class="col"><strong>Estado</strong></div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+                                {% if object.usuario %}{{ object.usuario }}{% else %}--{% endif %}
+                            </div>
+                            <div class="col">
+                                {% if object.especialidad %}{{ object.especialidad }}{% else %}--{% endif %}
+                            </div>
+                            <div class="col">
+                                {% if object.registro_medico %}{{ object.registro_medico }}{% else %}--{% endif %}
+                            </div>
+                            <div class="col">
+                                {% if object.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+                <div class="card-footer text-body-secondary">
+                    ID: {{ object.id }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <a href="{% url 'listado_especialistas' %}" class="btn btn-primary">Volver</a>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+</script>
+{% endblock %}

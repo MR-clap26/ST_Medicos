@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from .models import (
     Rol,
-    MiUsuario,
+    Usuario,
     Especialidad,
     Especialista,
     Paciente,
@@ -19,9 +19,9 @@ class RolSerializer(serializers.ModelSerializer):
         model = Rol
         fields = ('__all__')
 
-class MiUsuarioSerializer(serializers.ModelSerializer):
+class UsuarioSerializer(serializers.ModelSerializer):
     class Meta:
-        model = MiUsuario
+        model = Usuario
         fields = ('__all__')
 
 class EspecialidadSerializer(serializers.ModelSerializer):

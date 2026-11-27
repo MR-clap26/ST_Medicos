@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Listado de Roles{% endblock %}
+
+{% block content %}
+<h3>Listado de Roles</h3>
+<br>
+
+<a href="{% url 'crear_rol' %}" class="btn btn-primary">Agregar Rol</a>
+<br>
+<br>
+
+<table class="table table-hover" id="tablaRoles">
+    <thead class="table-dark">
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </thead>
+
+    <tbody>
+        {% for rol in object_list %}
+        <tr>
+            <td>{{ rol.id }}</td>
+            <td>{% if rol.nombre %}{{ rol.nombre }}{% else %}--{% endif %}</td>
+            <td>{% if rol.descripcion %}{{ rol.descripcion }}{% else %}--{% endif %}</td>
+            <td>{% if rol.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
+            <td class="d-flex align-items-center gap-1">
+                <a href="{% url 'editar_rol' rol.id %}" class="btn btn-warning btn-sm" title="Editar Rol">
+                    <i class="bi bi-pencil"></i>
+                </a>
+
+                {% if rol.habilitado %}
+                <button type="button" class="btn btn-danger btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_rol' rol.id %}"
+                    data-current="{{ rol.habilitado|yesno:'true,false' }}" title="Deshabilitar Rol">
+                    <i class="bi bi-x-circle-fill"></i>
+                </button>
+                {% else %}
+                <button type="button" class="btn btn-success btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_rol' rol.id %}"
+                    data-current="{{ rol.habilitado|yesno:'true,false' }}" title="Habilitar Rol">
+                    <i class="bi bi-check-circle-fill"></i>
+                </button>
+                {% endif %}
+
+                <a href="{% url 'detalle_rol' rol.id %}" class="btn btn-info btn-sm" title="Detalle Rol">
+                    <i class="bi bi-eye"></i>
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No se encontraron elementos en la lista.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+    <tfoot class="table-dark">
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </tfoot>
+</table>
+{% csrf_token %}
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+    window.onload = function () {
+        new DataTable('#tablaRoles');
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('.deshabilitar');
+
+        if (button) {
+            const url = button.getAttribute('data-url');
+            const isCurrentlyEnabled = button.getAttribute('data-current') === 'true';
+            const nextState = !isCurrentlyEnabled;
+
+            const formData = new FormData();
+            formData.append('habilitado', nextState);
+
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.reload();
+                    } else {
+                        alert('Ocurrió un error al actualizar el estado del rol.');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+    });
+</script>
+{% endblock %}

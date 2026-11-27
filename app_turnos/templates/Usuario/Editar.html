@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Usuario{% endblock %}
+
+{% block content %}
+<h3>Editar Usuario</h3>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="row">
+            <div class="col">
+                <label for="id_username" class="form-label">Username:</label>
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_rol" class="form-label">Rol:</label>
+                {{ form.rol }}
+                {{ form.rol.errors }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_nombre" class="form-label">Nombre:</label>
+                {{ form.nombre }}
+                {{ form.nombre.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_rut" class="form-label">RUT:</label>
+                {{ form.rut }}
+                {{ form.rut.errors }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <a href="{% url 'listado_usuarios' %}" class="btn btn-secondary">Volver</a>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+</script>
+{% endblock %}

@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(os.path.join(BASE_DIR, '.env'))
 
-AUTH_USER_MODEL = 'app_turnos.MiUsuario'
+AUTH_USER_MODEL = 'app_turnos.Usuario'
 
 # Control de Fechas Global para Django Rest Framework
 REST_FRAMEWORK = {
@@ -42,7 +42,7 @@ REST_FRAMEWORK = {
 SECRET_KEY = os.getenv('SECRET_KEY', 'clave-por-defecto-insegura')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 # Application definition
@@ -139,15 +139,11 @@ USE_TZ = False
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
-
 STATIC_URL = 'static/'
 
-STATIC_ROOT = BASE_DIR / 'staticfiles'
-
 STATICFILES_DIRS = [
-    BASE_DIR / 'static',
+    BASE_DIR / "static",
 ]
-
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

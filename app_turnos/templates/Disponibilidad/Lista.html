@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Listado de Disponibilidades de Agenda{% endblock %}
+
+{% block content %}
+<h3>Listado de Disponibilidades de Agenda</h3>
+<br>
+
+<a href="{% url 'crear_disponibilidad_agenda' %}" class="btn btn-primary">Agregar Disponibilidad</a>
+<br>
+<br>
+
+<table class="table table-hover" id="tablaDisponibilidades">
+    <thead class="table-dark">
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </thead>
+
+    <tbody>
+        {% for disp in object_list %}
+        <tr>
+            <td>{{ disp.id }}</td>
+            <td>{% if disp.nombre %}{{ disp.nombre }}{% else %}--{% endif %}</td>
+            <td>{% if disp.descripcion %}{{ disp.descripcion }}{% else %}--{% endif %}</td>
+            <td>{% if disp.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
+            <td class="d-flex align-items-center gap-1">
+                <a href="{% url 'editar_disponibilidad_agenda' disp.id %}" class="btn btn-warning btn-sm" title="Editar Disponibilidad">
+                    <i class="bi bi-pencil"></i>
+                </a>
+
+                {% if disp.habilitado %}
+                <button type="button" class="btn btn-danger btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_disponibilidad_agenda' disp.id %}"
+                    data-current="{{ disp.habilitado|yesno:'true,false' }}" title="Deshabilitar Disponibilidad">
+                    <i class="bi bi-x-circle-fill"></i>
+                </button>
+                {% else %}
+                <button type="button" class="btn btn-success btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_disponibilidad_agenda' disp.id %}"
+                    data-current="{{ disp.habilitado|yesno:'true,false' }}" title="Habilitar Disponibilidad">
+                    <i class="bi bi-check-circle-fill"></i>
+                </button>
+                {% endif %}
+
+                <a href="{% url 'detalle_disponibilidad_agenda' disp.id %}" class="btn btn-info btn-sm" title="Detalle Disponibilidad">
+                    <i class="bi bi-eye"></i>
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No se encontraron elementos en la lista.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+    <tfoot class="table-dark">
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </tfoot>
+</table>
+{% csrf_token %}
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+    window.onload = function () {
+        new DataTable('#tablaDisponibilidades');
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('.deshabilitar');
+
+        if (button) {
+            const url = button.getAttribute('data-url');
+            const isCurrentlyEnabled = button.getAttribute('data-current') === 'true';
+            const nextState = !isCurrentlyEnabled;
+
+            const formData = new FormData();
+            formData.append('habilitado', nextState);
+
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.reload();
+                    } else {
+                        alert('Ocurrió un error al actualizar el estado de la disponibilidad.');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+    });
+</script>
+{% endblock %}

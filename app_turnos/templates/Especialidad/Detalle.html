@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle Especialidad{% endblock %}
+
+{% block content %}
+<h3>Detalle Especialidad</h3>
+<br>
+
+<div class="row">
+    <div class="container">
+        <div class="col">
+            <div class="card text-center">
+                <div class="card-header">
+                    <h3>{{ object.nombre }}</h3>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-text">
+                        <div class="row">
+                            <div class="col"><strong>ID</strong></div>
+                            <div class="col"><strong>Nombre</strong></div>
+                            <div class="col"><strong>Estado</strong></div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">{{ object.id }}</div>
+                            <div class="col">
+                                {% if object.nombre %}{{ object.nombre }}{% else %}--{% endif %}
+                            </div>
+                            <div class="col">
+                                {% if object.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+
+                    <h5 class="card-title"><strong>Descripción</strong></h5>
+                    <p class="card-text">{% if object.descripcion %}{{ object.descripcion }}{% else %}--{% endif %}</p>
+                    <br>
+                </div>
+
+                <div class="card-footer text-body-secondary">
+                    ID: {{ object.id }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <a href="{% url 'listado_especialidades' %}" class="btn btn-primary">Volver</a>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+</script>
+{% endblock %}

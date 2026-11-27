@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Crear Turno{% endblock %}
+
+{% block content %}
+<h3>Agregar Turno</h3>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="row">
+            <div class="col">
+                <label for="id_paciente" class="form-label">Paciente:</label>
+                {{ form.paciente }}
+                {{ form.paciente.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_especialista" class="form-label">Especialista:</label>
+                {{ form.especialista }}
+                {{ form.especialista.errors }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_fecha_hora" class="form-label">Fecha y Hora:</label>
+                {{ form.fecha_hora }}
+                {{ form.fecha_hora.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_estado" class="form-label">Estado:</label>
+                {{ form.estado }}
+                {{ form.estado.errors }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_motivo_consulta" class="form-label">Motivo Consulta:</label>
+                {{ form.motivo_consulta }}
+                {{ form.motivo_consulta.errors }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <button type="reset" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+</script>
+{% endblock %}

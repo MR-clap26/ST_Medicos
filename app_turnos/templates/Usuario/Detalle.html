@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle Usuario{% endblock %}
+
+{% block content %}
+<h3>Detalle Usuario</h3>
+<br>
+
+<div class="row">
+    <div class="container">
+        <div class="col">
+            <div class="card text-center">
+                <div class="card-header">
+                    <h3>{{ object.username }}</h3>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-text">
+                        <div class="row">
+                            <div class="col"><strong>Nombre</strong></div>
+                            <div class="col"><strong>RUT</strong></div>
+                            <div class="col"><strong>Rol</strong></div>
+                            <div class="col"><strong>Estado</strong></div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+                                {% if object.nombre %}{{ object.nombre }}{% else %}--{% endif %}
+                            </div>
+                            <div class="col">
+                                {% if object.rut %}{{ object.rut }}{% else %}--{% endif %}
+                            </div>
+                            <div class="col">
+                                {% if object.rol %}{{ object.rol }}{% else %}--{% endif %}
+                            </div>
+                            <div class="col">
+                                {% if object.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+                <div class="card-footer text-body-secondary">
+                    ID: {{ object.id }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <a href="{% url 'listado_usuarios' %}" class="btn btn-primary">Volver</a>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+</script>
+{% endblock %}

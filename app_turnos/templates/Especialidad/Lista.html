@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Listado de Especialidades{% endblock %}
+
+{% block content %}
+<h3>Listado de Especialidades</h3>
+<br>
+
+<a href="{% url 'crear_especialidad' %}" class="btn btn-primary">Agregar Especialidad</a>
+<br>
+<br>
+
+<table class="table table-hover" id="tablaEspecialidades">
+    <thead class="table-dark">
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </thead>
+
+    <tbody>
+        {% for esp in object_list %}
+        <tr>
+            <td>{{ esp.id }}</td>
+            <td>{% if esp.nombre %}{{ esp.nombre }}{% else %}--{% endif %}</td>
+            <td>{% if esp.descripcion %}{{ esp.descripcion }}{% else %}--{% endif %}</td>
+            <td>{% if esp.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
+            <td class="d-flex align-items-center gap-1">
+                <a href="{% url 'editar_especialidad' esp.id %}" class="btn btn-warning btn-sm" title="Editar Especialidad">
+                    <i class="bi bi-pencil"></i>
+                </a>
+
+                {% if esp.habilitado %}
+                <button type="button" class="btn btn-danger btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_especialidad' esp.id %}"
+                    data-current="{{ esp.habilitado|yesno:'true,false' }}" title="Deshabilitar Especialidad">
+                    <i class="bi bi-x-circle-fill"></i>
+                </button>
+                {% else %}
+                <button type="button" class="btn btn-success btn-sm deshabilitar"
+                    data-url="{% url 'deshabilitar_especialidad' esp.id %}"
+                    data-current="{{ esp.habilitado|yesno:'true,false' }}" title="Habilitar Especialidad">
+                    <i class="bi bi-check-circle-fill"></i>
+                </button>
+                {% endif %}
+
+                <a href="{% url 'detalle_especialidad' esp.id %}" class="btn btn-info btn-sm" title="Detalle Especialidad">
+                    <i class="bi bi-eye"></i>
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No se encontraron elementos en la lista.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+    <tfoot class="table-dark">
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Habilitado</th>
+        <th>Acciones</th>
+    </tfoot>
+</table>
+{% csrf_token %}
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+    window.onload = function () {
+        new DataTable('#tablaEspecialidades');
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('.deshabilitar');
+
+        if (button) {
+            const url = button.getAttribute('data-url');
+            const isCurrentlyEnabled = button.getAttribute('data-current') === 'true';
+            const nextState = !isCurrentlyEnabled;
+
+            const formData = new FormData();
+            formData.append('habilitado', nextState);
+
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.reload();
+                    } else {
+                        alert('Ocurrió un error al actualizar el estado de la especialidad.');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+    });
+</script>
+{% endblock %}

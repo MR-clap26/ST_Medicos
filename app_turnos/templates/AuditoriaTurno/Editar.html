@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Auditoría de Turno{% endblock %}
+
+{% block content %}
+<h3>Editar Auditoría de Turno</h3>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="row">
+            <div class="col">
+                <label for="id_turno" class="form-label">Turno:</label>
+                {{ form.turno }}
+                {{ form.turno.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_estado_anterior" class="form-label">Estado Anterior:</label>
+                {{ form.estado_anterior }}
+                {{ form.estado_anterior.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_estado_nuevo" class="form-label">Estado Nuevo:</label>
+                {{ form.estado_nuevo }}
+                {{ form.estado_nuevo.errors }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_modificado_por" class="form-label">Modificado Por:</label>
+                {{ form.modificado_por }}
+                {{ form.modificado_por.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_comentario" class="form-label">Comentario:</label>
+                {{ form.comentario }}
+                {{ form.comentario.errors }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <a href="{% url 'listado_auditorias_turno' %}" class="btn btn-secondary">Volver</a>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+</script>
+{% endblock %}

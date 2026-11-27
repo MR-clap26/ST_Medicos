@@ -1,6 +1,7 @@
 from django.db import models
 from datetime import datetime
 from django.contrib.auth.models import AbstractUser
+
 int_habilitado = 1
 fecha_creacion = datetime.now()
 fecha_actualizacion = datetime.now()
@@ -12,14 +13,7 @@ str_email = "Email"
 str_telefono = "Teléfono"
 str_fecha_nac = "Fecha Nacimiento"
 str_rut = "RUT"
-
-
-
-  
-
-
     
-
 class Rol(models.Model):
     nombre = models.CharField(str_nombre,max_length=50,null=False)
     descripcion = models.CharField(str_descripcion,max_length=255,null=True)
@@ -30,7 +24,7 @@ class Rol(models.Model):
         db_table_comment = "Roles de usuario en el sistema médico (Administrador, Especialista, Paciente)."
 
 
-class MiUsuario(AbstractUser):
+class Usuario(AbstractUser):
     # Campos personalizados para tu centro médico (usando strings para los nombres visibles)
     nombre = models.CharField("Nombre", max_length=150, blank=True, null=True)
     rut = models.CharField("RUT", max_length=12, unique=True, null=True, blank=True)
@@ -57,7 +51,7 @@ class Especialidad(models.Model):
         db_table_comment = "Especialidades médicas disponibles en el centro de salud."
 
 class Especialista(models.Model):
-    usuario = models.ForeignKey(MiUsuario,on_delete=models.CASCADE,null=False)
+    usuario = models.ForeignKey(Usuario,on_delete=models.CASCADE,null=False)
     especialidad = models.ForeignKey(Especialidad,on_delete=models.PROTECT,null=False)
     registro_medico = models.CharField("Registro Médico",max_length=50,null=False)
     habilitado = models.BooleanField(int_habilitado,default=True,null=False)
@@ -67,7 +61,7 @@ class Especialista(models.Model):
         db_table_comment = "Datos profesionales de los especialistas médicos."
 
 class Paciente(models.Model):
-    usuario = models.ForeignKey(MiUsuario,on_delete=models.CASCADE,null=False)
+    usuario = models.ForeignKey(Usuario,on_delete=models.CASCADE,null=False)
     prevision = models.CharField("Previsión",max_length=50,null=True)
     habilitado = models.BooleanField(int_habilitado,default=True,null=False)
     created_at = models.DateTimeField(fecha_creacion,auto_now_add=True)
@@ -145,7 +139,7 @@ class AuditoriaTurno(models.Model):
     turno = models.ForeignKey(Turno,on_delete=models.CASCADE,null=False)
     estado_anterior = models.CharField("Estado Anterior",max_length=50,null=False)
     estado_nuevo = models.CharField("Estado Nuevo",max_length=50,null=False)
-    modificado_por = models.ForeignKey(MiUsuario,on_delete=models.SET_NULL,null=True)
+    modificado_por = models.ForeignKey(Usuario,on_delete=models.SET_NULL,null=True)
     comentario = models.TextField("Comentario Auditoría",null=True)
     fecha_cambio = models.DateTimeField("Fecha Cambio",auto_now_add=True)
     habilitado = models.BooleanField(int_habilitado,default=True,null=False)

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle Turno{% endblock %}
+
+{% block content %}
+<h3>Detalle Turno</h3>
+<br>
+
+<div class="row">
+    <div class="container">
+        <div class="col">
+            <div class="card text-center">
+                <div class="card-header">
+                    <h3>Turno #{{ object.id }}</h3>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-text">
+                        <div class="row">
+                            <div class="col"><strong>Paciente</strong></div>
+                            <div class="col"><strong>Especialista</strong></div>
+                            <div class="col"><strong>Estado del Turno</strong></div>
+                            <div class="col"><strong>Habilitado</strong></div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+                                {% if object.paciente %}{{ object.paciente }}{% else %}--{% endif %}
+                            </div>
+                            <div class="col">
+                                {% if object.especialista %}{{ object.especialista }}{% else %}--{% endif %}
+                            </div>
+                            <div class="col">
+                                {% if object.estado %}{{ object.estado }}{% else %}--{% endif %}
+                            </div>
+                            <div class="col">
+                                {% if object.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+
+                    <h5 class="card-title"><strong>Motivo de Consulta</strong></h5>
+                    <p class="card-text">{% if object.motivo_consulta %}{{ object.motivo_consulta }}{% else %}--{% endif %}</p>
+                    <br>
+                </div>
+
+                <div class="card-footer text-body-secondary">
+                    Fecha y Hora: {% if object.fecha_hora %}{{ object.fecha_hora }}{% else %}--{% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <a href="{% url 'listado_turnos' %}" class="btn btn-primary">Volver</a>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+</script>
+{% endblock %}

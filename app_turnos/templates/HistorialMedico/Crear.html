@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Crear Historial Médico{% endblock %}
+
+{% block content %}
+<h3>Agregar Historial Médico</h3>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="row">
+            <div class="col">
+                <label for="id_turno" class="form-label">Turno:</label>
+                {{ form.turno }}
+                {{ form.turno.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_paciente" class="form-label">Paciente:</label>
+                {{ form.paciente }}
+                {{ form.paciente.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_especialista" class="form-label">Especialista:</label>
+                {{ form.especialista }}
+                {{ form.especialista.errors }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_diagnostico" class="form-label">Diagnóstico:</label>
+                {{ form.diagnostico }}
+                {{ form.diagnostico.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_tratamiento" class="form-label">Tratamiento:</label>
+                {{ form.tratamiento }}
+                {{ form.tratamiento.errors }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <button type="reset" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+</script>
+{% endblock %}

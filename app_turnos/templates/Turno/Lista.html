@@ -6,9 +6,11 @@
 <h3>Listado de Turnos</h3>
 <br>
 
+{% if perms.app_turnos.add_turno %}
 <a href="{% url 'crear_turno' %}" class="btn btn-primary">Agregar Turno</a>
 <br>
 <br>
+{% endif %}
 
 <table class="table table-hover" id="tablaTurnos">
     <thead class="table-dark">
@@ -33,6 +35,7 @@
             <td>{% if turno.motivo_consulta %}{{ turno.motivo_consulta }}{% else %}--{% endif %}</td>
             <td>{% if turno.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
             <td class="d-flex align-items-center gap-1">
+                {% if perms.app_turnos.change_turno %}
                 <a href="{% url 'editar_turno' turno.id %}" class="btn btn-warning btn-sm" title="Editar Turno">
                     <i class="bi bi-pencil"></i>
                 </a>
@@ -50,10 +53,13 @@
                     <i class="bi bi-check-circle-fill"></i>
                 </button>
                 {% endif %}
+                {% endif %}
 
+                {% if perms.app_turnos.view_turno %}
                 <a href="{% url 'detalle_turno' turno.id %}" class="btn btn-info btn-sm" title="Detalle Turno">
                     <i class="bi bi-eye"></i>
                 </a>
+                {% endif %}
             </td>
         </tr>
         {% empty %}

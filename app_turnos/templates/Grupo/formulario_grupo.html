@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Administrar Grupo{% endblock %}
+
+{% block content %}
+<h3>Administrar Grupo</h3>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="mb-3">
+            <label for="{{ form.name.id_for_label }}" class="form-label">Nombre del grupo:</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Permisos:</label>
+            {{ form.permissions }}
+            {{ form.permissions.errors }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Usuarios:</label>
+            {{ form.usuarios }}
+            {{ form.usuarios.errors }}
+        </div>
+
+        <a href="{% url 'listado_grupos' %}" class="btn btn-secondary">Volver</a>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+    </form>
+</div>
+{% endblock %}

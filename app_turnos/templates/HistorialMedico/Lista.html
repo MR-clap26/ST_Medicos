@@ -6,9 +6,11 @@
 <h3>Listado de Historiales Médicos</h3>
 <br>
 
+{% if perms.app_turnos.add_historialmedico %}
 <a href="{% url 'crear_historial_medico' %}" class="btn btn-primary">Agregar Historial Médico</a>
 <br>
 <br>
+{% endif %}
 
 <table class="table table-hover" id="tablaHistorialesMedicos">
     <thead class="table-dark">
@@ -33,6 +35,7 @@
             <td>{% if historial.tratamiento %}{{ historial.tratamiento }}{% else %}--{% endif %}</td>
             <td>{% if historial.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
             <td class="d-flex align-items-center gap-1">
+                {% if perms.app_turnos.change_historialmedico %}
                 <a href="{% url 'editar_historial_medico' historial.id %}" class="btn btn-warning btn-sm" title="Editar Historial Médico">
                     <i class="bi bi-pencil"></i>
                 </a>
@@ -50,10 +53,13 @@
                     <i class="bi bi-check-circle-fill"></i>
                 </button>
                 {% endif %}
+                {% endif %}
 
+                {% if perms.app_turnos.view_historialmedico %}
                 <a href="{% url 'detalle_historial_medico' historial.id %}" class="btn btn-info btn-sm" title="Detalle Historial Médico">
                     <i class="bi bi-eye"></i>
                 </a>
+                {% endif %}
             </td>
         </tr>
         {% empty %}

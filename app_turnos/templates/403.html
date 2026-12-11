@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Acceso Denegado (403){% endblock %}
+
+{% block content %}
+<div class="alert alert-danger mt-3">
+    <h3>403 - Acceso Denegado</h3>
+    <p>No tienes los permisos necesarios para acceder a esta sección o realizar esta acción.</p>
+</div>
+<a href="{% url 'bienvenida' %}" class="btn btn-primary">Volver al inicio</a>
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+</script>
+{% endblock %}

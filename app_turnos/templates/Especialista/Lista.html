@@ -6,9 +6,11 @@
 <h3>Listado de Especialistas</h3>
 <br>
 
+{% if perms.app_turnos.add_especialista %}
 <a href="{% url 'crear_especialista' %}" class="btn btn-primary">Agregar Especialista</a>
 <br>
 <br>
+{% endif %}
 
 <table class="table table-hover" id="tablaEspecialistas">
     <thead class="table-dark">
@@ -29,6 +31,7 @@
             <td>{% if especialista.registro_medico %}{{ especialista.registro_medico }}{% else %}--{% endif %}</td>
             <td>{% if especialista.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
             <td class="d-flex align-items-center gap-1">
+                {% if perms.app_turnos.change_especialista %}
                 <a href="{% url 'editar_especialista' especialista.id %}" class="btn btn-warning btn-sm" title="Editar Especialista">
                     <i class="bi bi-pencil"></i>
                 </a>
@@ -46,10 +49,13 @@
                     <i class="bi bi-check-circle-fill"></i>
                 </button>
                 {% endif %}
+                {% endif %}
 
+                {% if perms.app_turnos.view_especialista %}
                 <a href="{% url 'detalle_especialista' especialista.id %}" class="btn btn-info btn-sm" title="Detalle Especialista">
                     <i class="bi bi-eye"></i>
                 </a>
+                {% endif %}
             </td>
         </tr>
         {% empty %}

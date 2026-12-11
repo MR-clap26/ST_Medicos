@@ -6,9 +6,11 @@
 <h3>Listado de Pacientes</h3>
 <br>
 
+{% if perms.app_turnos.add_paciente %}
 <a href="{% url 'crear_paciente' %}" class="btn btn-primary">Agregar Paciente</a>
 <br>
 <br>
+{% endif %}
 
 <table class="table table-hover" id="tablaPacientes">
     <thead class="table-dark">
@@ -31,6 +33,7 @@
             <td>{% if paciente.prevision %}{{ paciente.prevision }}{% else %}--{% endif %}</td>
             <td>{% if paciente.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
             <td class="d-flex align-items-center gap-1">
+                {% if perms.app_turnos.change_paciente %}
                 <a href="{% url 'editar_paciente' paciente.id %}" class="btn btn-warning btn-sm" title="Editar Paciente">
                     <i class="bi bi-pencil"></i>
                 </a>
@@ -48,10 +51,13 @@
                     <i class="bi bi-check-circle-fill"></i>
                 </button>
                 {% endif %}
+                {% endif %}
 
+                {% if perms.app_turnos.view_paciente %}
                 <a href="{% url 'detalle_paciente' paciente.id %}" class="btn btn-info btn-sm" title="Detalle Paciente">
                     <i class="bi bi-eye"></i>
                 </a>
+                {% endif %}
             </td>
         </tr>
         {% empty %}

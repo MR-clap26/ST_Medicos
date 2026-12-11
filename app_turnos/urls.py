@@ -1,4 +1,4 @@
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework import routers
 from . import views
 
@@ -19,6 +19,16 @@ enrutador.register(r'auditorias-turno', views.AuditoriaTurnoViewSet)
 
 urlpatterns = [
     path('', include(enrutador.urls)),
+
+    # Registro de usuario
+    path('registro/', views.RegistroUsuario.as_view(), name='registro'),
+
+    # Grupos y Permisos
+    path('grupos/listado_grupos', views.ListadoGrupos.as_view(), name='listado_grupos'),
+    path('grupos/crear_grupo', views.CrearGrupo.as_view(), name='crear_grupo'),
+    path('grupos/<int:pk>/editar_grupo', views.ActualizarGrupo.as_view(), name='editar_grupo'),
+    path('grupos/<int:pk>/detalle_grupo', views.DetalleGrupo.as_view(), name='detalle_grupo'),
+    path('grupos/<int:pk>/eliminar_grupo', views.EliminarGrupo.as_view(), name='eliminar_grupo'),
 
     # Turnos
     path('turnos/listado_turnos', views.ListadoTurnos.as_view(), name='listado_turnos'),

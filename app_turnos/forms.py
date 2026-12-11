@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.auth.models import Group, Permission
 from . import models as mo
 
 str_opcion = '-- Selecciona una opción --'
@@ -547,3 +548,43 @@ class FormularioCambiarEstadoAuditoriaTurno(forms.ModelForm):
     class Meta:
         model = mo.AuditoriaTurno
         fields = ['habilitado']
+
+
+
+class FormularioGrupo(forms.ModelForm):
+    name = forms.CharField(
+        label='Nombre del grupo',
+        widget=forms.TextInput(
+            attrs={
+                'class': 'form-control',
+                'placeholder': 'Nombre del grupo...',
+            }
+        ),
+    )
+    permissions = forms.ModelMultipleChoiceField(
+        label='Permisos',
+        queryset=Permission.objects.all(),
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+    )
+    usuarios = forms.ModelMultipleChoiceField(
+        label='Usuarios asignados',
+        queryset=mo.Usuario.objects.all(),
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+    )
+
+    class Meta:
+        model = Group
+        fields = ['name', 'permissions']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            self.fields['usuarios'].initial = self.instance.user_set.all()
+
+    def save(self, commit=True):
+        grupo = super().save(commit=commit)
+        if commit:
+            grupo.user_set.set(self.cleaned_data['usuarios'])
+        return grupo

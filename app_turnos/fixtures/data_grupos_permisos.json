@@ -1,0 +1,100 @@
+[
+  {
+    "model": "auth.group",
+    "pk": 1,
+    "fields": {
+      "name": "Recepción",
+      "permissions": [
+        ["view_turno", ["app_turnos", "turno"]],
+        ["add_turno", ["app_turnos", "turno"]],
+        ["change_turno", ["app_turnos", "turno"]],
+        ["view_agenda", ["app_turnos", "agenda"]],
+        ["change_agenda", ["app_turnos", "agenda"]],
+        ["view_agendadisponibilidad", ["app_turnos", "agendadisponibilidad"]],
+        ["view_estadoturno", ["app_turnos", "estadoturno"]],
+        ["view_paciente", ["app_turnos", "paciente"]],
+        ["add_paciente", ["app_turnos", "paciente"]],
+        ["change_paciente", ["app_turnos", "paciente"]],
+        ["view_especialista", ["app_turnos", "especialista"]],
+        ["view_especialidad", ["app_turnos", "especialidad"]]
+      ]
+    }
+  },
+  {
+    "model": "auth.group",
+    "pk": 2,
+    "fields": {
+      "name": "Especialista",
+      "permissions": [
+        ["view_turno", ["app_turnos", "turno"]],
+        ["change_turno", ["app_turnos", "turno"]],
+        ["view_agenda", ["app_turnos", "agenda"]],
+        ["view_paciente", ["app_turnos", "paciente"]],
+        ["view_historialmedico", ["app_turnos", "historialmedico"]],
+        ["add_historialmedico", ["app_turnos", "historialmedico"]],
+        ["change_historialmedico", ["app_turnos", "historialmedico"]]
+      ]
+    }
+  },
+  {
+    "model": "auth.group",
+    "pk": 3,
+    "fields": {
+      "name": "Coordinador Clínico",
+      "permissions": [
+        ["view_turno", ["app_turnos", "turno"]],
+        ["add_turno", ["app_turnos", "turno"]],
+        ["change_turno", ["app_turnos", "turno"]],
+        ["view_agenda", ["app_turnos", "agenda"]],
+        ["add_agenda", ["app_turnos", "agenda"]],
+        ["change_agenda", ["app_turnos", "agenda"]],
+        ["view_configuracion", ["app_turnos", "configuracion"]],
+        ["add_configuracion", ["app_turnos", "configuracion"]],
+        ["change_configuracion", ["app_turnos", "configuracion"]],
+        ["view_agendadisponibilidad", ["app_turnos", "agendadisponibilidad"]],
+        ["change_agendadisponibilidad", ["app_turnos", "agendadisponibilidad"]],
+        ["view_especialista", ["app_turnos", "especialista"]],
+        ["view_especialidad", ["app_turnos", "especialidad"]],
+        ["view_estadoturno", ["app_turnos", "estadoturno"]],
+        ["view_auditoriaturno", ["app_turnos", "auditoriaturno"]]
+      ]
+    }
+  },
+  {
+    "model": "auth.group",
+    "pk": 4,
+    "fields": {
+      "name": "Administrador",
+      "permissions": [
+        ["view_group", ["auth", "group"]],
+        ["add_group", ["auth", "group"]],
+        ["change_group", ["auth", "group"]],
+        ["delete_group", ["auth", "group"]],
+        ["view_usuario", ["app_turnos", "usuario"]],
+        ["add_usuario", ["app_turnos", "usuario"]],
+        ["change_usuario", ["app_turnos", "usuario"]],
+        ["view_rol", ["app_turnos", "rol"]],
+        ["add_rol", ["app_turnos", "rol"]],
+        ["change_rol", ["app_turnos", "rol"]],
+        ["view_especialidad", ["app_turnos", "especialidad"]],
+        ["add_especialidad", ["app_turnos", "especialidad"]],
+        ["change_especialidad", ["app_turnos", "especialidad"]],
+        ["view_estadoturno", ["app_turnos", "estadoturno"]],
+        ["add_estadoturno", ["app_turnos", "estadoturno"]],
+        ["change_estadoturno", ["app_turnos", "estadoturno"]],
+        ["view_agendadisponibilidad", ["app_turnos", "agendadisponibilidad"]],
+        ["add_agendadisponibilidad", ["app_turnos", "agendadisponibilidad"]],
+        ["change_agendadisponibilidad", ["app_turnos", "agendadisponibilidad"]],
+        ["view_configuracion", ["app_turnos", "configuracion"]],
+        ["add_configuracion", ["app_turnos", "configuracion"]],
+        ["change_configuracion", ["app_turnos", "configuracion"]],
+        ["view_agenda", ["app_turnos", "agenda"]],
+        ["view_turno", ["app_turnos", "turno"]],
+        ["view_paciente", ["app_turnos", "paciente"]],
+        ["view_especialista", ["app_turnos", "especialista"]],
+        ["view_historialmedico", ["app_turnos", "historialmedico"]],
+        ["view_auditoriaturno", ["app_turnos", "auditoriaturno"]]
+      ]
+    }
+  }
+]

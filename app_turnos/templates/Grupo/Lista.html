@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Listado de Grupos y Permisos{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">
+                <i class="bi bi-shield-lock me-2"></i>Grupos y Permisos
+            </h5>
+            {% if perms.auth.add_group %}
+            <a href="{% url 'crear_grupo' %}" class="btn btn-light btn-sm fw-semibold">
+                <i class="bi bi-plus-circle me-1"></i>Nuevo Grupo
+            </a>
+            {% endif %}
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table id="tablaGrupos" class="table table-striped table-hover align-middle w-100">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre del Grupo</th>
+                            <th>Cantidad de Permisos</th>
+                            <th>Permisos Asignados</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for grupo in object_list %}
+                        <tr>
+                            <td>{{ grupo.id }}</td>
+                            <td class="fw-semibold">{{ grupo.name }}</td>
+                            <td>
+                                <span class="badge bg-info text-dark">
+                                    {{ grupo.permissions.count }}
+                                </span>
+                            </td>
+                            <td>
+                                {% for permiso in grupo.permissions.all|slice:":5" %}
+                                    <span class="badge bg-secondary mb-1">{{ permiso.codename }}</span>
+                                {% empty %}
+                                    <span class="text-muted fst-italic">Sin permisos asignados</span>
+                                {% endfor %}
+                                {% if grupo.permissions.count > 5 %}
+                                    <span class="badge bg-dark mb-1">+{{ grupo.permissions.count|add:"-5" }} más</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                {% if perms.auth.change_group %}
+                                <a href="{% url 'editar_grupo' grupo.id %}"
+                                   class="btn btn-warning btn-sm"
+                                   title="Editar grupo y permisos">
+                                    <i class="bi bi-pencil-square"></i> Editar
+                                </a>
+                                {% else %}
+                                <span class="text-muted small">Sin acciones</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (window.jQuery && $.fn.DataTable) {
+            $('#tablaGrupos').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
+                },
+                order: [[0, 'asc']],
+                columnDefs: [
+                    { orderable: false, targets: [3, 4] }
+                ]
+            });
+        }
+    });
+</script>
+{% endblock %}

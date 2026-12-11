@@ -1,35 +1,46 @@
 [
     {
-        "model": "tu_app.rol",
+        "model": "app_turnos.rol",
         "pk": 1,
         "fields": {
             "nombre": "Administrador",
             "descripcion": "Gestión total del sistema y configuraciones",
             "habilitado": true,
-            "created_at": "2026-03-30T00:00:00Z",
-            "updated_at": "2026-03-30T00:00:00Z"
+            "created_at": "2026-03-30T00:00:00",
+            "updated_at": "2026-03-30T00:00:00"
         }
     },
     {
-        "model": "tu_app.rol",
+        "model": "app_turnos.rol",
         "pk": 2,
         "fields": {
             "nombre": "Especialista",
             "descripcion": "Médico o profesional de la salud",
             "habilitado": true,
-            "created_at": "2026-03-30T00:00:00Z",
-            "updated_at": "2026-03-30T00:00:00Z"
+            "created_at": "2026-03-30T00:00:00",
+            "updated_at": "2026-03-30T00:00:00"
         }
     },
     {
-        "model": "tu_app.rol",
+        "model": "app_turnos.rol",
         "pk": 3,
         "fields": {
             "nombre": "Paciente",
             "descripcion": "Usuario que solicita turnos y consulta historial",
             "habilitado": true,
-            "created_at": "2026-03-30T00:00:00Z",
-            "updated_at": "2026-03-30T00:00:00Z"
+            "created_at": "2026-03-30T00:00:00",
+            "updated_at": "2026-03-30T00:00:00"
         }
+    },
+    {
+    "model": "app_turnos.rol",
+    "pk": 4,
+    "fields": {
+      "nombre": "Recepción",
+      "descripcion": "Gestión de pacientes, agendas y turnos",
+      "habilitado": true,
+      "created_at": "2026-03-30T00:00:00",
+      "updated_at": "2026-03-30T00:00:00"
     }
+  }
 ]

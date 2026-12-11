@@ -186,12 +186,12 @@ class ListadoGrupos(GrupoBaseMixin, ListView):
 
 class CrearGrupo(GrupoBaseMixin, CreateView):
     permission_required = 'auth.add_group'
-    template_name = 'Grupo/FormularioGrupo.html'
+    template_name = 'Grupo/formulario_grupo.html'
 
 
 class ActualizarGrupo(GrupoBaseMixin, UpdateView):
     permission_required = 'auth.change_group'
-    template_name = 'Grupo/FormularioGrupo.html'
+    template_name = 'Grupo/formulario_grupo.html'
 
 
 # ==========================================
